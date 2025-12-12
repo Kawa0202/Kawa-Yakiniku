@@ -1,0 +1,443 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Noto+Serif+JP:wght@200..900&display=swap");
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+body {
+  line-height: 1;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: "";
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+* {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  background-color: transparent;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 10px;
+  z-index: 10;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.header .branding {
+  background-color: transparent;
+}
+.header .branding a {
+  display: flex;
+  flex-direction: row;
+  text-decoration: none;
+}
+.header .branding a img {
+  width: 80px;
+}
+@media screen and (max-width: 768px) {
+  .header .branding a img {
+    width: 50px;
+  }
+}
+.header .branding a .logo-name {
+  margin: 20px 0 0 15px;
+  font-family: "Noto Serif JP", serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: #fff;
+}
+@media screen and (max-width: 768px) {
+  .header .branding a .logo-name {
+    margin: 15px 0 0 15px;
+    font-size: 20px;
+  }
+}
+.header-utility {
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.header-nav {
+  display: flex;
+  flex-direction: row;
+  font-size: 16px;
+  gap: 20px;
+}
+@media screen and (max-width: 768px) {
+  .header-nav {
+    font-size: 14px;
+    gap: 15px;
+  }
+}
+.header-nav-item a {
+  text-decoration: none;
+  color: #fff;
+}
+.header-nav-item.active a, .header-nav-item a[aria-current=page] {
+  border-bottom: 2px solid #fff;
+  padding-bottom: 3px;
+}
+.header-contact {
+  margin-top: 20px;
+  color: #fff;
+  font-size: 18px;
+}
+.header-contact a[href^="tel:"] {
+  color: #fff !important; /* 白色に指定 */
+  text-decoration: underline; /* 下線は残す */
+}
+.header-contact p + p {
+  margin-top: 10px;
+}
+
+.page-wrapper {
+  width: 100%;
+  margin-top: 120px;
+}
+
+.footer {
+  background-color: #333;
+  margin-top: 40px;
+  padding: 20px 0 10px 0;
+}
+.footer-nav {
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+  justify-content: center;
+}
+.footer-nav-item a {
+  text-decoration: none;
+  color: #fff;
+}
+.footer .branding {
+  background-color: #444;
+  border: 1px solid #fff;
+  width: 150px;
+  height: 60px;
+  margin: 20px auto;
+  padding: 0;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+.footer .branding img {
+  margin: 8px 0;
+  width: 36px;
+  height: auto;
+}
+.footer .branding .logo-name {
+  margin: 20px 0 0 10px;
+  font-family: "Noto Serif JP", serif;
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+}
+.footer .copyright {
+  margin: 20px 0 5px 0;
+  font-size: 12px;
+  color: #fff;
+  text-align: center;
+}
+
+body {
+  background-image: url("../images/recruit/石の外壁ブロック (640 x 480).jpg");
+  background-attachment: fixed;
+}
+
+h2 {
+  text-align: center;
+  font-family: "Noto Serif JP";
+  font-size: 50px;
+  font-weight: 900;
+  color: #fff;
+}
+@media screen and (max-width: 768px) {
+  h2 {
+    font-size: 33px;
+  }
+}
+
+.section {
+  margin-top: 70px;
+}
+
+.crlf1 {
+  display: none;
+}
+@media screen and (max-width: 950px) {
+  .crlf1 {
+    display: block;
+  }
+}
+
+.recruit-info table {
+  background-color: #555;
+  margin: 30px auto 0;
+  width: 70%;
+  font-size: 16px;
+  font-weight: 200;
+  color: #fff;
+}
+@media screen and (max-width: 950px) {
+  .recruit-info table {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 768px) {
+  .recruit-info table {
+    font-size: 14px;
+  }
+}
+.recruit-info table tr {
+  height: 80px;
+  line-height: 30px;
+}
+.recruit-info table th {
+  width: clamp(90px, 15vw, 250px);
+  padding: 10px;
+  text-align: left;
+  border-bottom: 2px solid #888;
+}
+.recruit-info table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 2px solid #888;
+}
+.recruit-info table th, .recruit-info table td {
+  vertical-align: middle;
+}
+.recruit-info table tr:last-child th,
+.recruit-info table tr:last-child td {
+  border-bottom: none;
+}
+
+.entyr-form form table {
+  background-color: #555;
+  margin: 30px auto 0;
+  width: 70%;
+  font-size: 16px;
+  font-weight: 200;
+  color: #fff;
+}
+@media screen and (max-width: 950px) {
+  .entyr-form form table {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 768px) {
+  .entyr-form form table {
+    font-size: 14px;
+  }
+}
+.entyr-form form table th, .entyr-form form table td {
+  vertical-align: middle;
+}
+.entyr-form form table tr:last-child th,
+.entyr-form form table tr:last-child td {
+  border-bottom: none;
+}
+.entyr-form form table tr {
+  height: 80px;
+  line-height: 30px;
+}
+.entyr-form form table th {
+  width: clamp(90px, 15vw, 250px);
+  padding: 10px;
+  text-align: left;
+  border-bottom: 2px solid #888;
+}
+.entyr-form form table td {
+  padding: 20px 10px;
+  text-align: left;
+  border-bottom: 2px solid #888;
+}
+.entyr-form form table td input {
+  height: 26px;
+  font-size: 16px;
+}
+.entyr-form form table td .indent {
+  display: inline-block;
+  text-indent: 4px;
+}
+.entyr-form form table td .name {
+  width: 250px;
+}
+.entyr-form form table td .furigana {
+  width: 250px;
+}
+.entyr-form form table td .gender {
+  vertical-align: middle;
+}
+.entyr-form form table td .gender-label {
+  vertical-align: middle;
+  margin-right: 20px;
+}
+.entyr-form form table td .gender-indent {
+  display: inline-block;
+  text-indent: 5px;
+}
+.entyr-form form table td .birthday-year {
+  width: 70px;
+  display: inline-block;
+}
+.entyr-form form table td .birthday-month {
+  width: 55px;
+  height: 26px;
+  margin-left: 8px;
+  font-size: 16px;
+}
+.entyr-form form table td .birthday-month option {
+  font-size: 12px;
+}
+.entyr-form form table td .birthday-day {
+  width: 55px;
+  height: 26px;
+  margin-left: 8px;
+  font-size: 16px;
+}
+.entyr-form form table td .birthday-day option {
+  font-size: 12px;
+}
+.entyr-form form table td .phone-1 {
+  width: 50px;
+}
+.entyr-form form table td .phone-2, .entyr-form form table td .phone-3 {
+  width: 80px;
+}
+.entyr-form form table td .email {
+  width: 250px;
+}
+.entyr-form form table td .postno-1 {
+  width: 60px;
+}
+.entyr-form form table td .postno-2 {
+  width: 80px;
+}
+.entyr-form form table td .address-prefecture {
+  width: 100px;
+  height: 26px;
+  font-size: 16px;
+}
+.entyr-form form table td .address-prefecture option {
+  font-size: 12px;
+}
+@media screen and (max-width: 768px) {
+  .entyr-form form table td .address-prefecture {
+    font-size: 14px;
+  }
+}
+.entyr-form form table td .address-city, .entyr-form form table td .address-street, .entyr-form form table td .address-building {
+  width: 90%;
+  height: 26px;
+  font-size: 16px;
+}
+@media screen and (max-width: 768px) {
+  .entyr-form form table td .address-city, .entyr-form form table td .address-street, .entyr-form form table td .address-building {
+    font-size: 14px;
+  }
+}
+.entyr-form form .submit input {
+  display: block;
+  background-color: #666;
+  width: 50%;
+  height: 6rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 2rem;
+  color: white;
+  margin: 2rem auto;
+  box-shadow: 0.2rem 0.4rem 0rem #222;
+}
+.entyr-form form .submit input:hover {
+  background-color: #888;
+}
+.entyr-form form .submit input:active {
+  background-color: #fff;
+  color: black;
+}
+
+.contact-info {
+  background-color: #555;
+  margin: 30px auto 0;
+  padding: 30px;
+  width: 400px;
+  color: #fff;
+  border-radius: 20px;
+}
+.contact-tel {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 600;
+}
+.contact-tel a[href^="tel:"] {
+  color: #fff !important; /* 白色に指定 */
+  text-decoration: underline; /* 下線は残す */
+}
+.contact-phone-hours {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 400;
+}/*# sourceMappingURL=recruit.css.map */

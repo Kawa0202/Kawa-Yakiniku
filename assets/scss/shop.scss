@@ -1,0 +1,267 @@
+@use "./common";
+
+//////////////////////////////////////////////////
+// サンプル
+//////////////////////////////////////////////////
+// .noto-serif-jp-<uniquifier> {
+//   font-family: "Noto Serif JP", serif;
+//   font-optical-sizing: auto;
+//   font-weight: <weight>;
+//   font-style: normal;
+// }
+
+// .noto-sans-jp-<uniquifier> {
+//   font-family: "Noto Sans JP", sans-serif;
+//   font-optical-sizing: auto;
+//   font-weight: <weight>;
+//   font-style: normal;
+// }
+
+//////////////////////////////////////////////////
+// 全体
+//////////////////////////////////////////////////
+body {
+  background-image: url("../images/shop/石垣のテクスチャー素材.jpg");
+  background-attachment: fixed;
+  // background-image: url("../images/壁 001 (100 x 100).png");
+  // background-image: url("../images/wood-texture_00019.jpg");
+  // background-color: #191918;
+}
+
+h2 {
+  text-align: center;
+  font-family: 'Noto Serif JP';
+  font-size: 50px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.crlf1 {
+  display: none;
+
+  @media screen and (max-width: 768px) {
+    display: block;
+  }
+}
+
+//////////////////////////////////////////////////
+// Main
+//////////////////////////////////////////////////
+.main {
+  &-visual {
+    img {
+      width: 100%;
+      height: 700px;
+      object-fit: cover;
+
+      @media screen and (max-width:768px) {
+        height: 500px;
+      }
+    }
+  }
+}
+
+.shop {
+  &-section {
+    margin-top: 50px;
+  }
+
+  &-info {
+    table {
+      background-color: #555;
+      margin: 30px auto 0;
+      width: 70%;
+      font-size: 16px;
+      font-weight: 200;
+      color: #fff;
+
+      @media screen and (max-width:1050px) {
+        width: 90%;
+      }
+
+      @media screen and (max-width:768px) {
+        width: 100%;
+        font-size: 14px;
+      }
+
+      tr {
+        height: 80px;
+        line-height: 30px;
+
+        @media screen and (max-width:768px) {
+          height: 60px;
+          line-height: 20px;
+        }
+      }
+
+      th {
+        width: 250px;
+        padding: 10px;
+        text-align: left;
+        border-bottom: 2px solid #888;
+
+        @media screen and (max-width:950px) {
+          width: 30%;
+        }
+       }
+
+      td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 2px solid #888;
+
+        .indent1 {
+          @media screen and (max-width:768px) {
+            display: inline-block;
+            padding-left: 2em;
+          }
+        }
+      }
+
+      th, td {
+        vertical-align: middle;
+      }
+
+      tr:last-child th,
+      tr:last-child td {
+        border-bottom: none;
+      }
+    }    
+  }
+
+  &-gallery {
+    &-photos {
+      margin-top: 30px;
+    }
+
+    &-caption {
+      font-family: 'Noto Serif JP';
+      font-size: 40px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    &-photo1 {
+      position: relative;
+
+      img {
+        width: 100%;
+        aspect-ratio: 7 / 5;
+        // height: 500px;
+        object-fit: cover;
+      }
+
+      .caption {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        width: 100%;
+        right: auto;
+        transform: translateX(-50%);
+        text-align: center;
+
+        @media screen and (max-width:950px) {
+          font-size: 35px;
+        }
+
+        @media screen and (max-width:768px) {
+          font-size: 30px;
+        }
+      }
+    }
+
+    &-group2 {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: row;
+
+      @media screen and (max-width:950px) {
+        flex-direction: column;
+        font-size: 30px;
+      }
+    }
+  
+    &-photo2 {
+      width: 50%;
+      position: relative;
+
+      @media screen and (max-width:950px) {
+        margin: 0 auto 0;
+        width: 80%;
+      }
+
+      img {
+        width: 100%;
+        aspect-ratio: 7 / 5;
+        object-fit: cover;
+      }
+
+      .caption {
+        position: absolute;
+        bottom: 20px;
+        left: 40px;
+      }
+    }
+
+    &-photo3 {
+      width: 50%;
+      position: relative;
+
+      @media screen and (max-width:950px) {
+        margin: 20px auto 0;
+        width: 80%;
+      }
+
+      img {
+        width: 100%;
+        aspect-ratio: 7 / 5;
+        object-fit: cover;
+      }
+
+      .caption {
+        position: absolute;
+        bottom: 20px;
+        right: 50px;
+      }
+    }
+
+    &-photo2 + &-photo3 {
+      margin-left: 20px;
+
+      @media screen and (max-width:950px) {
+        margin-left: auto;
+      }
+    }
+
+    &-photo2, &-photo3 {
+      .caption {
+        @media screen and (max-width:950px) {
+          width: 100%;
+          font-size: 30px;
+          left: 50%;
+          right: auto;
+          transform: translateX(-50%);
+          text-align: center;
+        }
+
+        @media screen and (max-width:768px) {
+          font-size: 20px;
+        }
+      }
+    }
+  }
+
+  &-access {
+    &-map {
+      margin: 40px auto;
+      width: 50%;
+
+      iframe {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+      }
+    }
+  }
+}
+
+

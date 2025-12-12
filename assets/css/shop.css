@@ -1,0 +1,415 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Noto+Serif+JP:wght@200..900&display=swap");
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+body {
+  line-height: 1;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: "";
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+* {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  background-color: transparent;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 10px;
+  z-index: 10;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.header .branding {
+  background-color: transparent;
+}
+.header .branding a {
+  display: flex;
+  flex-direction: row;
+  text-decoration: none;
+}
+.header .branding a img {
+  width: 80px;
+}
+@media screen and (max-width: 768px) {
+  .header .branding a img {
+    width: 50px;
+  }
+}
+.header .branding a .logo-name {
+  margin: 20px 0 0 15px;
+  font-family: "Noto Serif JP", serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: #fff;
+}
+@media screen and (max-width: 768px) {
+  .header .branding a .logo-name {
+    margin: 15px 0 0 15px;
+    font-size: 20px;
+  }
+}
+.header-utility {
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.header-nav {
+  display: flex;
+  flex-direction: row;
+  font-size: 16px;
+  gap: 20px;
+}
+@media screen and (max-width: 768px) {
+  .header-nav {
+    font-size: 14px;
+    gap: 15px;
+  }
+}
+.header-nav-item a {
+  text-decoration: none;
+  color: #fff;
+}
+.header-nav-item.active a, .header-nav-item a[aria-current=page] {
+  border-bottom: 2px solid #fff;
+  padding-bottom: 3px;
+}
+.header-contact {
+  margin-top: 20px;
+  color: #fff;
+  font-size: 18px;
+}
+.header-contact a[href^="tel:"] {
+  color: #fff !important; /* 白色に指定 */
+  text-decoration: underline; /* 下線は残す */
+}
+.header-contact p + p {
+  margin-top: 10px;
+}
+
+.page-wrapper {
+  width: 100%;
+  margin-top: 120px;
+}
+
+.footer {
+  background-color: #333;
+  margin-top: 40px;
+  padding: 20px 0 10px 0;
+}
+.footer-nav {
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+  justify-content: center;
+}
+.footer-nav-item a {
+  text-decoration: none;
+  color: #fff;
+}
+.footer .branding {
+  background-color: #444;
+  border: 1px solid #fff;
+  width: 150px;
+  height: 60px;
+  margin: 20px auto;
+  padding: 0;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+.footer .branding img {
+  margin: 8px 0;
+  width: 36px;
+  height: auto;
+}
+.footer .branding .logo-name {
+  margin: 20px 0 0 10px;
+  font-family: "Noto Serif JP", serif;
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+}
+.footer .copyright {
+  margin: 20px 0 5px 0;
+  font-size: 12px;
+  color: #fff;
+  text-align: center;
+}
+
+body {
+  background-image: url("../images/shop/石垣のテクスチャー素材.jpg");
+  background-attachment: fixed;
+}
+
+h2 {
+  text-align: center;
+  font-family: "Noto Serif JP";
+  font-size: 50px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.crlf1 {
+  display: none;
+}
+@media screen and (max-width: 768px) {
+  .crlf1 {
+    display: block;
+  }
+}
+
+.main-visual img {
+  width: 100%;
+  height: 700px;
+  object-fit: cover;
+}
+@media screen and (max-width: 768px) {
+  .main-visual img {
+    height: 500px;
+  }
+}
+
+.shop-section {
+  margin-top: 50px;
+}
+.shop-info table {
+  background-color: #555;
+  margin: 30px auto 0;
+  width: 70%;
+  font-size: 16px;
+  font-weight: 200;
+  color: #fff;
+}
+@media screen and (max-width: 1050px) {
+  .shop-info table {
+    width: 90%;
+  }
+}
+@media screen and (max-width: 768px) {
+  .shop-info table {
+    width: 100%;
+    font-size: 14px;
+  }
+}
+.shop-info table tr {
+  height: 80px;
+  line-height: 30px;
+}
+@media screen and (max-width: 768px) {
+  .shop-info table tr {
+    height: 60px;
+    line-height: 20px;
+  }
+}
+.shop-info table th {
+  width: 250px;
+  padding: 10px;
+  text-align: left;
+  border-bottom: 2px solid #888;
+}
+@media screen and (max-width: 950px) {
+  .shop-info table th {
+    width: 30%;
+  }
+}
+.shop-info table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 2px solid #888;
+}
+@media screen and (max-width: 768px) {
+  .shop-info table td .indent1 {
+    display: inline-block;
+    padding-left: 2em;
+  }
+}
+.shop-info table th, .shop-info table td {
+  vertical-align: middle;
+}
+.shop-info table tr:last-child th,
+.shop-info table tr:last-child td {
+  border-bottom: none;
+}
+.shop-gallery-photos {
+  margin-top: 30px;
+}
+.shop-gallery-caption {
+  font-family: "Noto Serif JP";
+  font-size: 40px;
+  font-weight: 900;
+  color: #fff;
+}
+.shop-gallery-photo1 {
+  position: relative;
+}
+.shop-gallery-photo1 img {
+  width: 100%;
+  aspect-ratio: 7/5;
+  object-fit: cover;
+}
+.shop-gallery-photo1 .caption {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  width: 100%;
+  right: auto;
+  transform: translateX(-50%);
+  text-align: center;
+}
+@media screen and (max-width: 950px) {
+  .shop-gallery-photo1 .caption {
+    font-size: 35px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .shop-gallery-photo1 .caption {
+    font-size: 30px;
+  }
+}
+.shop-gallery-group2 {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: row;
+}
+@media screen and (max-width: 950px) {
+  .shop-gallery-group2 {
+    flex-direction: column;
+    font-size: 30px;
+  }
+}
+.shop-gallery-photo2 {
+  width: 50%;
+  position: relative;
+}
+@media screen and (max-width: 950px) {
+  .shop-gallery-photo2 {
+    margin: 0 auto 0;
+    width: 80%;
+  }
+}
+.shop-gallery-photo2 img {
+  width: 100%;
+  aspect-ratio: 7/5;
+  object-fit: cover;
+}
+.shop-gallery-photo2 .caption {
+  position: absolute;
+  bottom: 20px;
+  left: 40px;
+}
+.shop-gallery-photo3 {
+  width: 50%;
+  position: relative;
+}
+@media screen and (max-width: 950px) {
+  .shop-gallery-photo3 {
+    margin: 20px auto 0;
+    width: 80%;
+  }
+}
+.shop-gallery-photo3 img {
+  width: 100%;
+  aspect-ratio: 7/5;
+  object-fit: cover;
+}
+.shop-gallery-photo3 .caption {
+  position: absolute;
+  bottom: 20px;
+  right: 50px;
+}
+.shop-gallery-photo2 + .shop-gallery-photo3 {
+  margin-left: 20px;
+}
+@media screen and (max-width: 950px) {
+  .shop-gallery-photo2 + .shop-gallery-photo3 {
+    margin-left: auto;
+  }
+}
+@media screen and (max-width: 950px) {
+  .shop-gallery-photo2 .caption, .shop-gallery-photo3 .caption {
+    width: 100%;
+    font-size: 30px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+}
+@media screen and (max-width: 768px) {
+  .shop-gallery-photo2 .caption, .shop-gallery-photo3 .caption {
+    font-size: 20px;
+  }
+}
+.shop-access-map {
+  margin: 40px auto;
+  width: 50%;
+}
+.shop-access-map iframe {
+  width: 100%;
+  aspect-ratio: 4/3;
+}/*# sourceMappingURL=shop.css.map */

@@ -1,0 +1,546 @@
+@use "./common";
+
+//////////////////////////////////////////////////
+// サンプル
+//////////////////////////////////////////////////
+// .noto-serif-jp-<uniquifier> {
+//   font-family: "Noto Serif JP", serif;
+//   font-optical-sizing: auto;
+//   font-weight: <weight>;
+//   font-style: normal;
+// }
+
+// .noto-sans-jp-<uniquifier> {
+//   font-family: "Noto Sans JP", sans-serif;
+//   font-optical-sizing: auto;
+//   font-weight: <weight>;
+//   font-style: normal;
+// }
+
+//////////////////////////////////////////////////
+// 全体
+//////////////////////////////////////////////////
+body {
+  background-image: url("../images/index/パターン ノイズ 004-02 (100 x 100).png");
+  background-attachment: fixed;
+  // background-image: url("../images/壁 001 (100 x 100).png");
+  // background-image: url("../images/wood-texture_00019.jpg");
+  // background-color: #191918;
+}
+
+//////////////////////////////////////////////////
+// Main
+//////////////////////////////////////////////////
+.main-visual {
+  position: relative;
+
+  // ---------------------------------------------
+  // Main Title
+  // ---------------------------------------------
+  &-title {
+    position: absolute;                           /* Swiper の上に重ねる */
+    top: 50%;
+    left: 50%;                                    /* 横中央 */
+    transform: translate(-50%, 0);                /* 横中央に調整 */
+    z-index: 2;
+    text-align: center;                           /* 中身のテキストを中央寄せ */
+    width: 100%;
+
+    @media screen and (max-width:700px) {
+      top: 20%;
+    }
+
+    h1 {
+      // background-color: rgba(85, 85, 85, 0.6);  /* 半透明背景にしても見やすい */
+      display: inline-block;                       /* 文字幅で背景をつけたい場合 */
+      padding: 0.5em 1em;
+      font-family: 'Noto Serif JP';
+      font-size: 80px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.6;
+      width: 100%;
+
+      @media screen and (max-width:980px) {
+        font-size: 60px;
+      }
+
+      @media screen and (max-width:768px) {
+        font-size: 40px;
+      }
+
+      .indent {
+        display: inline-block;
+        text-indent: 4em;                         /* 2行目を5文字分インデント */
+
+        @media screen and (max-width:768px) {
+          text-indent: 2em;
+        }
+      }
+    }
+  }
+
+  // ---------------------------------------------
+  // Main Image SwiperImage Swiper
+  // ---------------------------------------------
+  &-swiper {
+    position: relative;
+    width: 100%;
+    height: 700px;
+    // height: 70vh;
+    // min-height: 400px;
+    // max-height: 700px;
+
+    @media screen and (max-width:1000px) {
+      height: 600px;
+    }
+
+    @media screen and (max-width:768px) {
+      height: 500px;
+    }
+  }
+
+  .swiper-slide {
+    transition-property: opacity !important;
+  
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; // はみ出さず綺麗に表示
+      z-index: 1;
+
+      @media screen and (max-width:768px) {
+        object-position: left top;
+      }
+    }
+  }
+}
+
+// ===============================================
+// Section-1
+// ===============================================
+.section-1 {
+  background-color: transparent;
+  // background-color: #191918;
+  margin-top: 40px;
+
+  .container {
+    // background-color: #555;
+
+    .article {
+      display: flex;
+      flex-direction: row;
+
+      &-image {
+        img {
+          width: 650px;
+          aspect-ratio: 7 / 5;
+          // height: 500px;
+          object-fit: cover;
+          box-shadow: 10px 10px 30px 5px #000;
+        }
+      }
+
+      &-content {
+        display: flex;
+        flex-direction: column;
+        padding: 80px 0 0 60px;
+        // padding: 80px 20px 0 60px;
+
+        ///// タイトル /////
+        .title {
+          font-family: 'Noto Serif JP';
+          font-size: 24px;
+          font-weight: 900;
+          color: #fff;
+
+          border-bottom: 2px solid #fff;
+          padding-bottom: 10px;
+          margin-bottom: 20px;
+        }
+
+        ///// 説明 /////
+        .description {
+          font-size: 16px;
+          color: #fff;
+          line-height: 35px;
+        }
+      }
+    }
+  }
+}
+
+// ===============================================
+// Section-2
+// ===============================================
+.section-2 {
+  background-color: transparent;
+  // background-color: #191918;
+  margin-top: 40px;
+
+  .container {
+    // background-color: #555;
+
+    .article {
+      display: flex;
+      flex-direction: row-reverse;
+
+      &-image {
+        img {
+          width: 650px;
+          aspect-ratio: 7 / 5;
+          // height: 500px;
+          object-fit: cover;
+          box-shadow: 10px 10px 30px 5px #000;
+        }
+      }
+
+      &-content {
+        display: flex;
+        flex-direction: column;
+        padding: 80px 60px 0 0;
+        // padding: 80px 60px 0 20px;
+
+        ///// タイトル /////
+        .title {
+          font-family: 'Noto Serif JP';
+          font-size: 24px;
+          font-weight: 900;
+          color: #fff;
+
+          border-bottom: 2px solid #fff;
+          padding-bottom: 10px;
+          margin-bottom: 20px;
+        }
+
+        ///// 説明 /////
+        .description {
+          font-size: 16px;
+          color: #fff;
+          line-height: 35px;
+        }
+      }
+    }
+  }
+}
+
+// ===============================================
+// Responsive Section-1, Section-2
+// ===============================================
+.section-1, .section-2 {
+  .container {
+    .article {
+      @media screen and (max-width:768px) {
+        flex-direction: column;
+      }
+
+      &-image {
+        @media screen and (max-width:700px) {
+          width: 90%;
+          margin: 0 auto;
+        }
+
+        img {
+          @media screen and (max-width:1250px) {
+            width: 600px;
+          }
+
+          @media screen and (max-width:1100px) {
+            width: 550px;
+          }
+
+          @media screen and (max-width:1000px) {
+            width: 500px;
+          }
+
+          @media screen and (max-width:900px) {
+            width: 450px;
+          }
+
+          @media screen and (max-width:870px) {
+            width: 400px;
+          }
+
+          @media screen and (max-width:768px) {
+            width: 100%;
+          }
+        }
+      }
+
+      &-content {
+        /// タイトル /////
+        .title {
+          @media screen and (max-width:1250px) {
+            font-size: 20px;
+          }
+
+          @media screen and (max-width:1180px) {
+            font-size: 18px;
+          }
+
+          @media screen and (max-width:980px) {
+            font-size: 16px;
+            margin-bottom: 10px;
+          }
+        }
+
+        ///// 説明 /////
+        .description {
+          @media screen and (max-width:1100px) {
+            font-size: 14px;
+            line-height: 30px;
+          }
+
+          @media screen and (max-width:850px) {
+            font-size: 13px;
+            line-height: 25px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// ===============================================
+// Responsive Section-1
+// ===============================================
+.section-1 {
+  .container {
+    .article {
+      &-content {
+        @media screen and (max-width:1180px) {
+          padding: 50px 0 0 40px;
+        }
+
+        @media screen and (max-width:950px) {
+          padding: 30px 0 0 40px;
+        }
+
+        @media screen and (max-width:870px) {
+          padding: 20px 0 0 40px;
+        }
+
+        @media screen and (max-width:768px) {
+          padding: 40px 30px 0;
+        }
+      }
+    }
+  }
+}
+
+// ===============================================
+// Responsive Section-2
+// ===============================================
+.section-2 {
+  .container {
+    .article {
+      &-content {
+        @media screen and (max-width:1180px) {
+          padding: 50px 40px 0 0;
+        }
+
+        @media screen and (max-width:950px) {
+          padding: 30px 20px 0 0;
+        }
+
+        @media screen and (max-width:870px) {
+          padding: 20px 20px 0 0;
+        }
+
+        @media screen and (max-width:768px) {
+          padding: 40px 30px 0;
+        }
+      }
+    }
+  }
+}
+
+// ===============================================
+// Section-3
+// ===============================================
+.section-3 {
+  background-color: transparent;
+  // background-color: #191918;
+  margin-top: 40px;
+
+  .container {
+    // background-color: #555;
+
+    .article {
+      ///// Image1 /////
+      &-image1 {
+        margin: 0 auto 0 0;
+        width: 1100px;
+        box-shadow: 10px 10px 30px 5px #000;
+        position: relative;
+        // overflow: visible;
+
+        &-img {
+          overflow: hidden;
+
+          img {
+            width: 100%;
+            aspect-ratio: 2.2 / 1;
+            // height: 500px;
+            object-fit: cover;
+          }
+        }
+
+        &-caption {
+          position: absolute;
+          top: 380px;
+          right: -80px;
+          // left: 800px;
+          font-family: 'Noto Serif JP';
+          font-size: clamp(40px, 5vw, 60px);
+          font-weight: 900;
+          color: #fff;
+          white-space: nowrap;
+          text-shadow: 5px 10px 10px #000;
+        }
+      }
+
+      ///// Image2 /////
+      &-image2 {
+        margin: 30px 0 0 auto;
+        width: 1100px;
+        box-shadow: 10px 10px 30px 5px #000;
+        position: relative;
+        // overflow: visible;
+
+        &-img {
+          overflow: hidden;
+
+          img {
+            width: 100%;
+            aspect-ratio: 1.8 / 1;
+            // height: 600px;
+            object-fit: cover;
+          }
+        }
+
+        &-caption {
+          position: absolute;
+          top: 470px;
+          left: -100px;
+          font-family: 'Noto Serif JP';
+          font-size: clamp(40px, 5vw, 60px);
+          font-weight: 900;
+          color: #fff;
+          white-space: nowrap;
+          text-shadow: 5px 10px 10px #000;
+        }
+      }
+
+      ///// Image3 /////
+      &-image3 {
+        margin: 30px auto 0 0;
+        width: 1100px;
+        box-shadow: 10px 10px 30px 5px #000;
+        position: relative;
+        // overflow: visible;
+
+        &-img {
+          overflow: hidden;
+
+          img {
+            width: 100%;
+            aspect-ratio: 2.2 / 1;
+            // height: 500px;
+            object-fit: cover;
+          }
+        }
+
+        &-caption {
+          position: absolute;
+          top: 380px;
+          right: -80px;
+          font-family: 'Noto Serif JP';
+          font-size: clamp(40px, 5vw, 60px);
+          font-weight: 900;
+          color: #fff;
+          white-space: nowrap;
+          text-shadow: 5px 10px 10px #000;
+        }
+      }
+
+      &-content {
+        display: flex;
+        flex-direction: column;
+        padding: 70px 20px 30px 20px;
+
+        .title {
+          font-family: 'Noto Serif JP';
+          font-size: 24px;
+          font-weight: 900;
+          color: #fff;
+
+          border-bottom: 2px solid #fff;
+          padding-bottom: 10px;
+          margin-bottom: 20px;
+        }
+
+        .description {
+          font-size: 16px;
+          color: #fff;
+          line-height: 35px;
+        }
+      }
+    }
+  }
+}
+
+// ===============================================
+// Responsive Section-3 Image1, Image2, Image3
+// ===============================================
+.section-3 {
+  .container {
+    .article {
+      &-image1, &-image2, &-image3 {
+        @media screen and (max-width:1250px) {
+          width: 90%;
+        }
+
+        @media screen and (max-width:768px) {
+          flex-direction: column;
+          margin: 20px auto 0;
+          width: 100%;
+        }
+
+        &-caption {
+          @media screen and (max-width:1250px) {
+            top: 75%;
+          }
+
+          @media screen and (max-width:768px) {
+            right: -20px;
+          }
+        }
+      }
+
+      &-image1, &-image3 {
+        &-caption {
+          @media screen and (max-width:768px) {
+            right: -20px;
+          }
+        }
+      }
+
+      &-image2 {
+        &-caption {
+          @media screen and (max-width:768px) {
+            left: -20px;
+          }
+        }
+      }
+
+      &-content {
+        .title {
+          @media screen and (max-width:768px) {
+            font-size: 18px;
+          }
+        }
+      }
+    }
+  }
+}

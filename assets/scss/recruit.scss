@@ -1,0 +1,339 @@
+@use "./common";
+
+//////////////////////////////////////////////////
+// サンプル
+//////////////////////////////////////////////////
+// .noto-serif-jp-<uniquifier> {
+//   font-family: "Noto Serif JP", serif;
+//   font-optical-sizing: auto;
+//   font-weight: <weight>;
+//   font-style: normal;
+// }
+
+// .noto-sans-jp-<uniquifier> {
+//   font-family: "Noto Sans JP", sans-serif;
+//   font-optical-sizing: auto;
+//   font-weight: <weight>;
+//   font-style: normal;
+// }
+
+//////////////////////////////////////////////////
+// 全体
+//////////////////////////////////////////////////
+body {
+  background-image: url("../images/recruit/石の外壁ブロック (640 x 480).jpg");
+  background-attachment: fixed;
+  // background-image: url("../images/壁 001 (100 x 100).png");
+  // background-image: url("../images/wood-texture_00019.jpg");
+  // background-color: #191918;
+}
+
+h2 {
+  text-align: center;
+  font-family: 'Noto Serif JP';
+  font-size: 50px;
+  font-weight: 900;
+  color: #fff;
+
+  @media screen and (max-width:768px) {
+    font-size: 33px;
+  }
+}
+
+.section {
+  margin-top: 70px;
+}
+
+.crlf1 {
+  display: none;
+
+  @media screen and (max-width: 950px) {
+    display: block;
+  }
+}
+
+//////////////////////////////////////////////////
+// Main
+//////////////////////////////////////////////////
+
+// -----------------------------------------------
+// アルバイト・パート募集要項
+// -----------------------------------------------
+.recruit-info {
+  table {
+    background-color: #555;
+    margin: 30px auto 0;
+    width: 70%;
+    font-size: 16px;
+    font-weight: 200;
+    color: #fff;
+
+    @media screen and (max-width:950px) {
+      width: 100%;      
+    }
+
+    @media screen and (max-width:768px) {
+      font-size: 14px;
+    }
+
+    tr {
+      height: 80px;
+      line-height: 30px;
+    }
+
+    th {
+      width: clamp(90px, 15vw, 250px);
+      padding: 10px;
+      text-align: left;
+      border-bottom: 2px solid #888;
+    }
+
+    td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 2px solid #888;
+    }
+
+    th, td {
+      vertical-align: middle;
+    }
+
+    tr:last-child th,
+    tr:last-child td {
+      border-bottom: none;
+    }
+  }
+}
+
+// -----------------------------------------------
+// 求人フォームから募集
+// -----------------------------------------------
+.entyr-form {
+  form {
+    table {
+      ///// テーブル全体 /////
+      background-color: #555;
+      margin: 30px auto 0;
+      width: 70%;
+      font-size: 16px;
+      font-weight: 200;
+      color: #fff;
+
+      @media screen and (max-width:950px) {
+        width: 100%;
+        // font-size: 12px;
+      }
+
+      @media screen and (max-width:768px) {
+        font-size: 14px;
+      }
+
+      th, td {
+        vertical-align: middle;
+      }
+
+      tr:last-child th,
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      tr {
+        height: 80px;
+        line-height: 30px;
+      }
+
+      th {
+        width: clamp(90px, 15vw, 250px);
+        padding: 10px;
+        text-align: left;
+        border-bottom: 2px solid #888;
+      }
+
+      td {
+        padding: 20px 10px;
+        text-align: left;
+        border-bottom: 2px solid #888;
+
+        input {
+          height: 26px;
+          font-size: 16px;
+        }
+
+        .indent {
+          display: inline-block;
+          text-indent: 4px;
+        }
+
+        ///// お名前 /////
+        .name {
+          width: 250px;
+        }
+
+        ///// フリガナ /////
+        .furigana {
+          width: 250px;
+        }
+
+        ///// 性別 /////
+        .gender {
+          vertical-align: middle;
+
+          &-label {
+            vertical-align: middle;
+            margin-right: 20px;
+          }
+
+          &-indent {
+            display: inline-block;
+            text-indent: 5px;
+          }
+        }
+
+        ///// 生年月日 ////
+        .birthday {
+          &-year {
+            width: 70px;
+            display: inline-block;
+          }
+
+          &-month {
+            width: 55px;
+            height: 26px;
+            margin-left: 8px;
+            font-size: 16px;
+
+            option {
+              font-size: 12px;
+            }
+          }
+
+          &-day {
+            width: 55px;
+            height: 26px;
+            margin-left: 8px;
+            font-size: 16px;
+
+            option {
+              font-size: 12px;
+            }
+          }
+        }
+
+        ///// 連絡先 /////
+        .phone {
+          &-1 {
+            width: 50px;
+          }
+
+          &-2, &-3 {
+            width: 80px;
+          }
+        }
+
+        ///// メールアドレス /////
+        .email {
+          width: 250px;
+        }
+
+        ///// 住所 /////
+        .postno {
+          &-1 {
+            width: 60px;
+          }
+
+          &-2 {
+            width: 80px;
+          }
+        }
+
+        .address {
+          &-prefecture {
+            width: 100px;
+            height: 26px;
+            font-size: 16px;
+
+            option {
+              font-size: 12px;
+            }
+
+            @media screen and (max-width:768px) {
+              font-size: 14px;
+            }
+          }
+
+          &-city, &-street, &-building {
+            width: 90%;
+            // width: clamp(100px, 50vw, 400px);
+            // width: 400px;
+            height: 26px;
+            font-size: 16px;
+
+            @media screen and (max-width:768px) {
+              font-size: 14px;
+            }
+          }
+        }
+      }
+    }
+
+    ///// 送信内容確認ボタン /////
+    .submit {
+      input {
+        display: block;
+        background-color: #666;
+        width: 50%;
+        height: 6rem;
+        border: none;
+        border-radius: 10px;
+        font-size: 2rem;
+        color: white;
+        margin: 2rem auto;
+        box-shadow: 0.2rem 0.4rem 0rem #222;
+
+        &:hover {
+          background-color: #888;
+          // background-color: rgb(255, 187, 61);
+          // color: black;
+        }
+  
+        &:active {
+          background-color: #fff;
+          color: black;
+          // background-color: #403e80;
+        }
+      }
+    }
+  }
+}
+
+// -----------------------------------------------
+// 電話でもお問い合わせ
+// -----------------------------------------------
+.contact {
+  &-info {
+    background-color: #555;
+    margin: 30px auto 0;
+    padding: 30px;
+    width: 400px;
+    color: #fff;
+    border-radius: 20px;
+  }
+
+  &-tel {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 600;
+    a[href^="tel:"] {
+      color: #fff !important; /* 白色に指定 */
+      text-decoration: underline; /* 下線は残す */
+    }
+  }
+
+  &-phone-hours {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 400;
+  }
+}
+

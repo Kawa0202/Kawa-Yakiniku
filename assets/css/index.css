@@ -1,0 +1,600 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Noto+Serif+JP:wght@200..900&display=swap");
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+body {
+  line-height: 1;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: "";
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+* {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  background-color: transparent;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 10px;
+  z-index: 10;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.header .branding {
+  background-color: transparent;
+}
+.header .branding a {
+  display: flex;
+  flex-direction: row;
+  text-decoration: none;
+}
+.header .branding a img {
+  width: 80px;
+}
+@media screen and (max-width: 768px) {
+  .header .branding a img {
+    width: 50px;
+  }
+}
+.header .branding a .logo-name {
+  margin: 20px 0 0 15px;
+  font-family: "Noto Serif JP", serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: #fff;
+}
+@media screen and (max-width: 768px) {
+  .header .branding a .logo-name {
+    margin: 15px 0 0 15px;
+    font-size: 20px;
+  }
+}
+.header-utility {
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.header-nav {
+  display: flex;
+  flex-direction: row;
+  font-size: 16px;
+  gap: 20px;
+}
+@media screen and (max-width: 768px) {
+  .header-nav {
+    font-size: 14px;
+    gap: 15px;
+  }
+}
+.header-nav-item a {
+  text-decoration: none;
+  color: #fff;
+}
+.header-nav-item.active a, .header-nav-item a[aria-current=page] {
+  border-bottom: 2px solid #fff;
+  padding-bottom: 3px;
+}
+.header-contact {
+  margin-top: 20px;
+  color: #fff;
+  font-size: 18px;
+}
+.header-contact a[href^="tel:"] {
+  color: #fff !important; /* 白色に指定 */
+  text-decoration: underline; /* 下線は残す */
+}
+.header-contact p + p {
+  margin-top: 10px;
+}
+
+.page-wrapper {
+  width: 100%;
+  margin-top: 120px;
+}
+
+.footer {
+  background-color: #333;
+  margin-top: 40px;
+  padding: 20px 0 10px 0;
+}
+.footer-nav {
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+  justify-content: center;
+}
+.footer-nav-item a {
+  text-decoration: none;
+  color: #fff;
+}
+.footer .branding {
+  background-color: #444;
+  border: 1px solid #fff;
+  width: 150px;
+  height: 60px;
+  margin: 20px auto;
+  padding: 0;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+.footer .branding img {
+  margin: 8px 0;
+  width: 36px;
+  height: auto;
+}
+.footer .branding .logo-name {
+  margin: 20px 0 0 10px;
+  font-family: "Noto Serif JP", serif;
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+}
+.footer .copyright {
+  margin: 20px 0 5px 0;
+  font-size: 12px;
+  color: #fff;
+  text-align: center;
+}
+
+body {
+  background-image: url("../images/index/パターン ノイズ 004-02 (100 x 100).png");
+  background-attachment: fixed;
+}
+
+.main-visual {
+  position: relative;
+}
+.main-visual-title {
+  position: absolute; /* Swiper の上に重ねる */
+  top: 50%;
+  left: 50%; /* 横中央 */
+  transform: translate(-50%, 0); /* 横中央に調整 */
+  z-index: 2;
+  text-align: center; /* 中身のテキストを中央寄せ */
+  width: 100%;
+}
+@media screen and (max-width: 700px) {
+  .main-visual-title {
+    top: 20%;
+  }
+}
+.main-visual-title h1 {
+  display: inline-block; /* 文字幅で背景をつけたい場合 */
+  padding: 0.5em 1em;
+  font-family: "Noto Serif JP";
+  font-size: 80px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.6;
+  width: 100%;
+}
+@media screen and (max-width: 980px) {
+  .main-visual-title h1 {
+    font-size: 60px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .main-visual-title h1 {
+    font-size: 40px;
+  }
+}
+.main-visual-title h1 .indent {
+  display: inline-block;
+  text-indent: 4em; /* 2行目を5文字分インデント */
+}
+@media screen and (max-width: 768px) {
+  .main-visual-title h1 .indent {
+    text-indent: 2em;
+  }
+}
+.main-visual-swiper {
+  position: relative;
+  width: 100%;
+  height: 700px;
+}
+@media screen and (max-width: 1000px) {
+  .main-visual-swiper {
+    height: 600px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .main-visual-swiper {
+    height: 500px;
+  }
+}
+.main-visual .swiper-slide {
+  transition-property: opacity !important;
+}
+.main-visual .swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+@media screen and (max-width: 768px) {
+  .main-visual .swiper-slide img {
+    object-position: left top;
+  }
+}
+
+.section-1 {
+  background-color: transparent;
+  margin-top: 40px;
+}
+.section-1 .container .article {
+  display: flex;
+  flex-direction: row;
+}
+.section-1 .container .article-image img {
+  width: 650px;
+  aspect-ratio: 7/5;
+  object-fit: cover;
+  box-shadow: 10px 10px 30px 5px #000;
+}
+.section-1 .container .article-content {
+  display: flex;
+  flex-direction: column;
+  padding: 80px 0 0 60px;
+}
+.section-1 .container .article-content .title {
+  font-family: "Noto Serif JP";
+  font-size: 24px;
+  font-weight: 900;
+  color: #fff;
+  border-bottom: 2px solid #fff;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+.section-1 .container .article-content .description {
+  font-size: 16px;
+  color: #fff;
+  line-height: 35px;
+}
+
+.section-2 {
+  background-color: transparent;
+  margin-top: 40px;
+}
+.section-2 .container .article {
+  display: flex;
+  flex-direction: row-reverse;
+}
+.section-2 .container .article-image img {
+  width: 650px;
+  aspect-ratio: 7/5;
+  object-fit: cover;
+  box-shadow: 10px 10px 30px 5px #000;
+}
+.section-2 .container .article-content {
+  display: flex;
+  flex-direction: column;
+  padding: 80px 60px 0 0;
+}
+.section-2 .container .article-content .title {
+  font-family: "Noto Serif JP";
+  font-size: 24px;
+  font-weight: 900;
+  color: #fff;
+  border-bottom: 2px solid #fff;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+.section-2 .container .article-content .description {
+  font-size: 16px;
+  color: #fff;
+  line-height: 35px;
+}
+
+@media screen and (max-width: 768px) {
+  .section-1 .container .article, .section-2 .container .article {
+    flex-direction: column;
+  }
+}
+@media screen and (max-width: 700px) {
+  .section-1 .container .article-image, .section-2 .container .article-image {
+    width: 90%;
+    margin: 0 auto;
+  }
+}
+@media screen and (max-width: 1250px) {
+  .section-1 .container .article-image img, .section-2 .container .article-image img {
+    width: 600px;
+  }
+}
+@media screen and (max-width: 1100px) {
+  .section-1 .container .article-image img, .section-2 .container .article-image img {
+    width: 550px;
+  }
+}
+@media screen and (max-width: 1000px) {
+  .section-1 .container .article-image img, .section-2 .container .article-image img {
+    width: 500px;
+  }
+}
+@media screen and (max-width: 900px) {
+  .section-1 .container .article-image img, .section-2 .container .article-image img {
+    width: 450px;
+  }
+}
+@media screen and (max-width: 870px) {
+  .section-1 .container .article-image img, .section-2 .container .article-image img {
+    width: 400px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .section-1 .container .article-image img, .section-2 .container .article-image img {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 1250px) {
+  .section-1 .container .article-content .title, .section-2 .container .article-content .title {
+    font-size: 20px;
+  }
+}
+@media screen and (max-width: 1180px) {
+  .section-1 .container .article-content .title, .section-2 .container .article-content .title {
+    font-size: 18px;
+  }
+}
+@media screen and (max-width: 980px) {
+  .section-1 .container .article-content .title, .section-2 .container .article-content .title {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+}
+@media screen and (max-width: 1100px) {
+  .section-1 .container .article-content .description, .section-2 .container .article-content .description {
+    font-size: 14px;
+    line-height: 30px;
+  }
+}
+@media screen and (max-width: 850px) {
+  .section-1 .container .article-content .description, .section-2 .container .article-content .description {
+    font-size: 13px;
+    line-height: 25px;
+  }
+}
+
+@media screen and (max-width: 1180px) {
+  .section-1 .container .article-content {
+    padding: 50px 0 0 40px;
+  }
+}
+@media screen and (max-width: 950px) {
+  .section-1 .container .article-content {
+    padding: 30px 0 0 40px;
+  }
+}
+@media screen and (max-width: 870px) {
+  .section-1 .container .article-content {
+    padding: 20px 0 0 40px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .section-1 .container .article-content {
+    padding: 40px 30px 0;
+  }
+}
+
+@media screen and (max-width: 1180px) {
+  .section-2 .container .article-content {
+    padding: 50px 40px 0 0;
+  }
+}
+@media screen and (max-width: 950px) {
+  .section-2 .container .article-content {
+    padding: 30px 20px 0 0;
+  }
+}
+@media screen and (max-width: 870px) {
+  .section-2 .container .article-content {
+    padding: 20px 20px 0 0;
+  }
+}
+@media screen and (max-width: 768px) {
+  .section-2 .container .article-content {
+    padding: 40px 30px 0;
+  }
+}
+
+.section-3 {
+  background-color: transparent;
+  margin-top: 40px;
+}
+.section-3 .container .article-image1 {
+  margin: 0 auto 0 0;
+  width: 1100px;
+  box-shadow: 10px 10px 30px 5px #000;
+  position: relative;
+}
+.section-3 .container .article-image1-img {
+  overflow: hidden;
+}
+.section-3 .container .article-image1-img img {
+  width: 100%;
+  aspect-ratio: 2.2/1;
+  object-fit: cover;
+}
+.section-3 .container .article-image1-caption {
+  position: absolute;
+  top: 380px;
+  right: -80px;
+  font-family: "Noto Serif JP";
+  font-size: clamp(40px, 5vw, 60px);
+  font-weight: 900;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 5px 10px 10px #000;
+}
+.section-3 .container .article-image2 {
+  margin: 30px 0 0 auto;
+  width: 1100px;
+  box-shadow: 10px 10px 30px 5px #000;
+  position: relative;
+}
+.section-3 .container .article-image2-img {
+  overflow: hidden;
+}
+.section-3 .container .article-image2-img img {
+  width: 100%;
+  aspect-ratio: 1.8/1;
+  object-fit: cover;
+}
+.section-3 .container .article-image2-caption {
+  position: absolute;
+  top: 470px;
+  left: -100px;
+  font-family: "Noto Serif JP";
+  font-size: clamp(40px, 5vw, 60px);
+  font-weight: 900;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 5px 10px 10px #000;
+}
+.section-3 .container .article-image3 {
+  margin: 30px auto 0 0;
+  width: 1100px;
+  box-shadow: 10px 10px 30px 5px #000;
+  position: relative;
+}
+.section-3 .container .article-image3-img {
+  overflow: hidden;
+}
+.section-3 .container .article-image3-img img {
+  width: 100%;
+  aspect-ratio: 2.2/1;
+  object-fit: cover;
+}
+.section-3 .container .article-image3-caption {
+  position: absolute;
+  top: 380px;
+  right: -80px;
+  font-family: "Noto Serif JP";
+  font-size: clamp(40px, 5vw, 60px);
+  font-weight: 900;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 5px 10px 10px #000;
+}
+.section-3 .container .article-content {
+  display: flex;
+  flex-direction: column;
+  padding: 70px 20px 30px 20px;
+}
+.section-3 .container .article-content .title {
+  font-family: "Noto Serif JP";
+  font-size: 24px;
+  font-weight: 900;
+  color: #fff;
+  border-bottom: 2px solid #fff;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+.section-3 .container .article-content .description {
+  font-size: 16px;
+  color: #fff;
+  line-height: 35px;
+}
+
+@media screen and (max-width: 1250px) {
+  .section-3 .container .article-image1, .section-3 .container .article-image2, .section-3 .container .article-image3 {
+    width: 90%;
+  }
+}
+@media screen and (max-width: 768px) {
+  .section-3 .container .article-image1, .section-3 .container .article-image2, .section-3 .container .article-image3 {
+    flex-direction: column;
+    margin: 20px auto 0;
+    width: 100%;
+  }
+}
+@media screen and (max-width: 1250px) {
+  .section-3 .container .article-image1-caption, .section-3 .container .article-image2-caption, .section-3 .container .article-image3-caption {
+    top: 75%;
+  }
+}
+@media screen and (max-width: 768px) {
+  .section-3 .container .article-image1-caption, .section-3 .container .article-image2-caption, .section-3 .container .article-image3-caption {
+    right: -20px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .section-3 .container .article-image1-caption, .section-3 .container .article-image3-caption {
+    right: -20px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .section-3 .container .article-image2-caption {
+    left: -20px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .section-3 .container .article-content .title {
+    font-size: 18px;
+  }
+}/*# sourceMappingURL=index.css.map */

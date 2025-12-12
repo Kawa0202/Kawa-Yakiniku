@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./assets/css/recruit.css">
+  <title>採用情報</title>
+</head>
+<body>
+	<!--------------------------------------------->
+	<!-- Header -->
+	<!--------------------------------------------->
+  <header class="header">
+    <!--##### Header Branding #####-->
+    <div class="branding">
+      <a href="./index.html">
+        <img src="./assets/images/common/川島 Logo 2 (100 x 100).png" alt="">
+        <div class="logo-name">
+          焼肉 川島
+        </div>
+      </a>
+    </div>
+
+    <!--##### Header Header Utility #####-->
+    <div class="header-utility">
+      <!-- ##### Header Navigation #####-->
+      <ul class="header-nav">
+        <li class="header-nav-item">
+          <a href="./index.html">ホーム</a>
+        </li>
+
+        <li class="header-nav-item">
+          <a href="./menu.html">メニュー</a>
+        </li>
+
+        <li class="header-nav-item">
+          <a href="./shop.html">店舗情報</a>
+        </li>
+
+        <li class="header-nav-item">
+          <a href="./recruit.html">採用情報</a>
+        </li>
+      </ul>
+
+      <!--##### Header Contact #####-->
+      <div class="header-contact">
+        <p class="reservation">
+          お問い合わせ・ご予約
+        </p>
+        <p class="tel">
+          <a href="tel:03-1234-5678">☎ 03-1234-5678</a>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!--------------------------------------------->
+	<!-- Main -->
+  <!--------------------------------------------->
+  <main>
+    <div class="page-wrapper">
+      <div class="container">
+        <!--------------------------------------->
+        <!-- アルバイト・パート募集要項 -->
+        <!--------------------------------------->
+        <section class="section recruit-info">
+          <h2>アルバイト・パート募集要項</h2>
+
+          <table>
+            <tr>
+              <th>雇用形態</th>
+              <td>アルバイト・パート</td>
+            </tr>
+
+            <tr>
+              <th>給与</th>
+              <td>時給 1,200円</td>
+            </tr>
+
+            <tr>
+              <th>勤務時間</th>
+              <td>
+                17:00 ～ 22:00の中で1日3時間程度 <br>
+                ※シフト制
+              </td>
+            </tr>
+
+            <tr>
+              <th>応募条件</th>
+              <td>
+                未経験者可、年齢不問、初めてのバイトOK<br>
+                大学生、主婦(夫)、フリーター、Wワーク
+              </td>
+            </tr>
+
+            <tr>
+              <th>備考</th>
+              <td>まかない付き(無料)</td>
+            </tr>
+
+            <tr>
+              <th>ご応募</th>
+              <td>ご応募は書きフォーム、またはお電話にてお申込みください。</td>
+            </tr>
+          </table>
+        </section>
+
+        <!--------------------------------------->
+        <!-- 求人フォームから募集 -->
+        <!--------------------------------------->
+        <section class="section entyr-form">
+          <h2>求人フォームから応募</h2>
+
+          <form action="" method="post">
+            <table class="table">
+              <!--##### お名前 #####-->
+              <tr>
+                <th>お名前</th>
+                <td>
+                  <input class="name" name="name" type="text" value="" size="30px"   >
+                </td>
+              </tr>
+
+              <!--##### フリガナ #####-->
+              <tr>
+                <th>フリガナ</th>
+                <td>
+                  <input class="furigana" name="furigana" type="text" value="" size="30px">
+                </td>
+              </tr>
+
+              <!--##### 性別 #####-->
+              <tr>
+                <th>性別</th>
+                <td>
+                  <input id="male" class="gender" type="radio" name="gender" value="0">
+                  <label class="gender-label gender-indent" for="male">男性</label>
+
+                  <input id="female" class="gender" type="radio" name="gender" value="1">
+                  <label class="gender-label gender-indent" for="female">女性</label>
+                </td>
+              </tr>
+
+              <!--##### 生年月日 #####-->
+              <tr>
+                <th>生年月日</th>
+                <td>
+                  <!--##### 年 #####-->
+                  <input class="birthday-year" name="birthday-year" type="text" maxlength="4">
+                  <span class="indent">年</span>
+
+                  <!--##### 月 #####-->
+                  <select class="birthday-month" name="birthday-month">
+                    <option value="">--</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                  </select>
+                  <span class="indent">月</span>
+
+                  <!--##### 日 #####-->
+                  <select class="birthday-day" name="birthday-day">
+                    <option value="">--</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <span class="indent">日</span>
+                </td>
+              </tr>
+
+              <!--##### 連絡先 #####-->
+              <tr>
+                <th>連絡先</th>
+                <td>
+                  <input class="phone phone-1" name="phone-1" type="text" maxlength="4" placeholder="090">
+                  <span>-</span>
+                  <input class="phone phone-2" name="phone-2" type="text" maxlength="4" placeholder="0000">
+                  <span>-</span>
+                  <input class="phone phone-3" name="phone-3" type="text" maxlength="4" placeholder="0000">
+                </td>
+              </tr>
+
+              <!--##### メールアドレス #####-->
+              <tr>
+                <th>メール<br class="crlf1">アドレス</th>
+                <td>
+                  <input class="email" name="email" type="email" size="30" placeholder="info@example.com">
+                </td>
+              </tr>
+
+              <!--##### 住所 #####-->
+              <tr>
+                <th>住所</th>
+                <td>
+                  <span>〒</span>
+                  <input class="postno-1" name="postno-1" type="text" maxlength="3">
+                  <span>-</span>
+                  <input class="postno-2" name="postno-2" type="text" maxlength="4"><br>
+
+                  <p>都道府県</p>
+                  <select class="address-prefecture" name="address-prefecture">
+                    <option value="">----</option>
+                    <option value="北海道">北海道</option>
+                    <optitdn value="青森県">青森県</option>
+                    <option value="岩手県">岩手県</option>
+                    <option value="宮城県">宮城県</option>
+                    <option value="秋田県">秋田県</option>
+                    <option value="山形県">山形県</option>
+                    <option value="福島県">福島県</option>
+                    <option value="茨城県">茨城県</option>
+                    <option value="栃木県">栃木県</option>
+                    <option value="群馬県">群馬県</option>
+                    <option value="埼玉県">埼玉県</option>
+                    <option value="千葉県">千葉県</option>
+                    <option value="東京都">東京都</option>
+                    <option value="神奈川県">神奈川県</option>
+                    <option value="新潟県">新潟県</option>
+                    <option value="富山県">富山県</option>
+                    <option value="石川県">石川県</option>
+                    <option value="福井県">福井県</option>
+                    <option value="山梨県">山梨県</option>
+                    <option value="長野県">長野県</option>
+                    <option value="岐阜県">岐阜県</option>
+                    <option value="静岡県">静岡県</option>
+                    <option value="愛知県">愛知県</option>
+                    <option value="三重県">三重県</option>
+                    <option value="滋賀県">滋賀県</option>
+                    <option value="京都府">京都府</option>
+                    <option value="大阪府">大阪府</option>
+                    <option value="兵庫県">兵庫県</option>
+                    <option value="奈良県">奈良県</option>
+                    <option value="和歌山県">和歌山県</option>
+                    <option value="鳥取県">鳥取県</option>
+                    <option value="島根県">島根県</option>
+                    <option value="岡山県">岡山県</option>
+                    <option value="広島県">広島県</option>
+                    <option value="山口県">山口県</option>
+                    <option value="徳島県">徳島県</option>
+                    <option value="香川県">香川県</option>
+                    <option value="愛媛県">愛媛県</option>
+                    <option value="高知県">高知県</option>
+                    <option value="福岡県">福岡県</option>
+                    <option value="佐賀県">佐賀県</option>
+                    <option value="長崎県">長崎県</option>
+                    <option value="熊本県">熊本県</option>
+                    <option value="大分県">大分県</option>
+                    <option value="宮崎県">宮崎県</option>
+                    <option value="鹿児島県">鹿児島県</option>
+                    <option value="沖縄県">沖縄県</option>
+                    <option value="その他">その他</option>
+                  </select><br>
+
+                  <p>市区町村</p>
+                  <input class="address-city" name="address-city" type="text"><br>
+
+                  <p>番地</p>
+                  <input class="address-street" name="address-block" type="text"><br>
+
+                  <p>マンション・ビル名</p>
+                  <input class="address-building" name="address-building" type="text">
+                </td>
+              </tr>
+            </table>
+
+            <!--##### 送信内容確認ボタン #####-->
+            <div class="submit">
+              <input name="submit" type="submit" value="送信内容の確認">
+            </div>
+          </form>
+        </section>
+
+        <!--------------------------------------->
+        <!-- 電話でもお問い合わせ -->
+        <!--------------------------------------->
+        <section class="section contact-phone">
+          <h2>電話でのお問い合わせ</h2>
+
+          <div class="contact-info">
+            <div class="contact-tel">
+              <a href="tel:03-1234-5678">☎ 03-1234-5678</a>
+            </div>
+            <div class="contact-phone-hours">
+              【受付時間】17:00 ～ 22:00
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!--------------------------------------------->
+	<!-- Footer -->
+  <!--------------------------------------------->
+  <footer class="footer">
+    <!--##### Footer Utility #####-->
+    <div class="footer-utility">
+      <!--##### Footer Navigation #####-->
+      <ul class="footer-nav">
+        <li class="footer-nav-item">
+          <a href="./index.html">ホーム</a>
+        </li>
+
+        <li class="footer-nav-item">
+          <a href="./menu.html">メニュー</a>
+        </li>
+
+        <li class="footer-nav-item">
+          <a href="./shop.html">店舗情報</a>
+        </li>
+
+        <li class="footer-nav-item">
+          <a href="./recruit.html">求人情報</a>
+        </li>
+      </ul>
+    </div>
+
+    <!--##### Footer Branding #####-->
+    <div class="branding">
+      <img src="./assets/images/common/川島 Logo 2 (100 x 100).png" alt="">
+      <div class="logo-name">
+        焼肉 川島
+      </div>
+    </div>
+
+    <!--##### Footer Copyright #####-->
+    <p class="copyright">Copyright &copy; 焼肉 川島</p>
+  </footer>
+
+  <script src="./assets/js/common.js"></script>
+</body>
+</html>
